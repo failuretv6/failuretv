@@ -1,0 +1,47 @@
+# UgGigs Blueprint
+
+## Entities
+
+### User
+- id: string
+- email: string
+- fullName: string
+- role: 'freelancer' | 'client' | 'admin'
+- bio: string
+- skills: string[]
+- rating: number
+- createdAt: timestamp
+- avatarUrl: string
+- verified: boolean
+
+### Job
+- id: string
+- title: string
+- description: string
+- budget: number (UGX)
+- category: string (Tech, Writing, Design, Campus Gigs, Small Biz)
+- postedBy: userId
+- status: 'open' | 'in_progress' | 'completed' | 'cancelled'
+- createdAt: timestamp
+
+### Proposal
+- id: string
+- jobId: string
+- freelancerId: string
+- bidAmount: number
+- coverLetter: string
+- status: 'pending' | 'accepted' | 'rejected'
+- createdAt: timestamp
+
+### Message
+- id: string
+- conversationId: string
+- senderId: string
+- text: string
+- timestamp: timestamp
+
+### Conversation
+- id: string
+- participants: string[] (userIds)
+- lastMessage: string
+- updatedAt: timestamp
